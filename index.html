@@ -94,6 +94,15 @@ body.home-active .tabs,.tabs{display:flex;gap:6px;background:var(--nav);padding:
 @media(max-width:340px){.advanced-hint{display:none}.advanced-content .grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.calc-spinner,.calc-status i:after,.calc-form .btn.is-calculating:after,.result.just-calculated,.result.just-calculated .big:last-child{animation:none!important}}
 
+
+.tariff-message,.result-warning{font-size:11px;color:var(--muted);line-height:1.55;margin:12px 0 0}
+.tariff-message{border-left:2px solid var(--amber);padding-left:8px}
+input[aria-invalid="true"]{border-color:#cf4520;box-shadow:0 0 0 2px #cf452022}
+.mini-action{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;font:inherit;font-size:12px;font-weight:650;padding:9px 11px;min-height:38px;cursor:pointer;text-decoration:none}
+.mini-action:hover{border-color:var(--accent);color:var(--accent)}
+.reset-tariff{margin:4px 0 10px}.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result-actions>*{flex:1}
+.release-notes{font-size:12px;color:var(--muted);margin:16px auto 0;max-width:650px;text-align:center}.release-notes summary{cursor:pointer;font-weight:600}.release-notes p{margin:6px 0}
+
 </style>
 </head>
 <body class="home-active">
@@ -108,7 +117,7 @@ body.home-active .tabs,.tabs{display:flex;gap:6px;background:var(--nav);padding:
  <div class="mobile-nav"><label for="mobileNav">MODÜL</label><select id="mobileNav" aria-label="Hesaplama modülü seçin"><option value="home">Genel Bakış</option><option value="connection">BBS ve Bağlantı Bedeli</option><option value="guarantee">Konut Güvence Bedeli</option><option value="workplace">İşyeri Tüketim Hesabı</option><option value="central">Merkezi Sistem</option><option value="individual">Münferit Teklif</option></select></div>
 
  <section class="panel active" id="home">
-  <div class="hero"><div class="hero-copy"><span class="hero-kicker">PERSONEL ÇALIŞMA PANELİ / 2.2</span><h2><span>Enerya Antalya</span>Personel Asistanı</h2><p>Tüm hesaplamalar, tek uygulamada</p></div><div class="hero-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a8 8 0 0 0 8-8c0-4-3-7-5-9 0 4-2 5-3 6 0-4-3-7-5-9 1 5-3 8-3 12a8 8 0 0 0 8 8z"/><path d="M12 22a4 4 0 0 0 4-4c0-2-2-4-4-6-1 3-4 4-4 6a4 4 0 0 0 4 4z"/></svg></div></div>
+  <div class="hero"><div class="hero-copy"><span class="hero-kicker">PERSONEL ÇALIŞMA PANELİ / 2.3</span><h2><span>Enerya Antalya</span>Personel Asistanı</h2><p>Tüm hesaplamalar, tek uygulamada</p></div><div class="hero-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a8 8 0 0 0 8-8c0-4-3-7-5-9 0 4-2 5-3 6 0-4-3-7-5-9 1 5-3 8-3 12a8 8 0 0 0 8 8z"/><path d="M12 22a4 4 0 0 0 4-4c0-2-2-4-4-6-1 3-4 4-4 6a4 4 0 0 0 4 4z"/></svg></div></div>
   <h3 class="section-label">Hesaplama araçları</h3><div class="home-grid">
    <button class="home-tile tile-teal" onclick="tab('connection')"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg></span><span class="tile-copy"><strong>BBS ve<br>Bağlantı Bedeli</strong><small>Hızlı hesaplama</small></span></button>
    <button class="home-tile tile-amber" onclick="tab('guarantee')"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-7h6v7"/></svg></span><span class="tile-copy"><strong>Konut<br>Güvence Bedeli</strong><small>Güvence hesabı</small></span></button>
@@ -126,10 +135,10 @@ body.home-active .tabs,.tabs{display:flex;gap:6px;background:var(--nav);padding:
 
  <section class="panel" id="connection">
   <div class="card"><div class="calc-layout"><div class="calc-form"><h2>Abone bağlantı bedeli</h2><p class="sub">BBS adedini veya toplam alanı girin. Bağlantı bedeli ve vergiler otomatik hesaplanır.</p>
-   <div class="grid"><div class="field"><label>Bağımsız birim sayısı (BBS)</label><input id="bbs" type="number" min="1" value="1"></div><div class="field"><label>veya toplam alan (m²)</label><input id="area" type="number" min="0" placeholder="Örn. 245"></div></div>
+   <div class="grid"><div class="field"><label>Bağımsız birim sayısı (BBS)</label><input id="bbs" type="text" inputmode="numeric" autocomplete="off" min="1" value="1"></div><div class="field"><label>veya toplam alan (m²)</label><input id="area" type="text" inputmode="decimal" autocomplete="off" min="0" placeholder="Örn. 245"></div></div>
    <div class="field"><label>Hesaplama tercihi</label><select id="bbsMode"><option value="bbs">BBS adedine göre</option><option value="area">m² değerinden BBS bul</option></select></div>
    
-   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Bağlantı bedeli (₺)</label><input id="connectionBase" type="number" value="8066" step="0.01"></div><div class="field"><label>Her ilave BBS (₺)</label><input id="connectionStep" type="number" value="7016" step="0.01"></div><div class="field"><label>KDV oranı (%)</label><input id="vatRate" type="number" value="20" step="0.01"></div><div class="field"><label>Damga vergisi oranı (%)</label><input id="stampRate" type="number" value="0.948" step="0.001"></div></div></div></details>
+   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Bağlantı bedeli (₺)</label><input id="connectionBase" type="text" inputmode="decimal" autocomplete="off" step="0.01"></div><div class="field"><label>Her ilave BBS (₺)</label><input id="connectionStep" type="text" inputmode="decimal" autocomplete="off" step="0.01"></div><div class="field"><label>KDV oranı (%)</label><input id="vatRate" type="text" inputmode="decimal" autocomplete="off" step="0.01"></div><div class="field"><label>Damga vergisi oranı (%)</label><input id="stampRate" type="text" inputmode="decimal" autocomplete="off" step="0.001"></div></div></div></details>
    <button class="btn" onclick="calcConnection()">Hesapla</button></div><aside class="result-shell"><h3 class="result-title">Hesaplama sonucu</h3><div class="result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>Bilgileri girin ve hesapla butonuna basın.</div><div id="connectionResult" class="result hidden" aria-live="polite"></div></aside></div>
   </div>
   <div class="card"><h2>m² → BBS tablosu</h2><p class="sub">Excel'deki aralıklar: 0–200 m² = 1 BBS; sonraki her 100 m² için 1 BBS artar.</p><div class="small">201–300 = 2 BBS · 301–400 = 3 BBS · 401–500 = 4 BBS · 501–600 = 5 BBS …</div></div>
@@ -138,30 +147,30 @@ body.home-active .tabs,.tabs{display:flex;gap:6px;background:var(--nav);padding:
  <section class="panel" id="guarantee">
   <div class="card"><div class="calc-layout"><div class="calc-form"><h2>Konut güvence bedeli</h2><p class="sub">Cihaz adetlerini seç. Güvence bedeli ve damga vergisi ayrı gösterilir.</p>
    <div class="grid" id="applianceFields"></div>
-   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Damga vergisi oranı (%)</label><input id="gStampRate" type="number" value="0.948" step="0.001"></div></div></div></details>
+   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Damga vergisi oranı (%)</label><input id="gStampRate" type="text" inputmode="decimal" autocomplete="off" step="0.001"></div></div></div></details>
    <button class="btn" onclick="calcGuarantee()">Güvence bedelini hesapla</button></div><aside class="result-shell"><h3 class="result-title">Hesaplama sonucu</h3><div class="result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>Bilgileri girin ve hesapla butonuna basın.</div><div id="guaranteeResult" class="result hidden"></div></aside></div>
   </div>
  </section>
 
  <section class="panel" id="workplace">
   <div class="card"><div class="calc-layout"><div class="calc-form"><h2>İşyeri tüketim güvence bedeli</h2><p class="sub">Çalışma süresi, kapasite ve cihaz adetlerini girin. Güvence bedeli otomatik hesaplanır.</p>
-   <div class="grid"><div class="field"><label>Çalışma saati</label><input id="workHours" type="number" value="300" step="1"></div><div class="field"><label>Kapasite</label><input id="workCapacity" type="number" value="12.8" step="0.01"></div><div class="field"><label>Ocak adedi</label><input id="workOven" type="number" value="2" min="0"></div><div class="field"><label>Kombi adedi</label><input id="workBoiler" type="number" value="0" min="0"></div><div class="field"><label>Şofben adedi</label><input id="workHeater" type="number" value="1" min="0"></div></div>
-   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Güncel birim fiyat</label><input id="workUnit" type="number" value="29.647106" step="0.000001"></div><div class="field"><label>Damga vergisi oranı (%)</label><input id="workStamp" type="number" value="0.948" step="0.001"></div></div></div></details>
+   <div class="grid"><div class="field"><label>Çalışma saati</label><input id="workHours" type="text" inputmode="decimal" autocomplete="off" value="300" step="1"></div><div class="field"><label>Kapasite</label><input id="workCapacity" type="text" inputmode="decimal" autocomplete="off" value="12.8" step="0.01"></div><div class="field"><label>Ocak adedi</label><input id="workOven" type="text" inputmode="numeric" autocomplete="off" value="2" min="0"></div><div class="field"><label>Kombi adedi</label><input id="workBoiler" type="text" inputmode="numeric" autocomplete="off" value="0" min="0"></div><div class="field"><label>Şofben adedi</label><input id="workHeater" type="text" inputmode="numeric" autocomplete="off" value="1" min="0"></div></div>
+   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Güncel birim fiyat</label><input id="workUnit" type="text" inputmode="decimal" autocomplete="off" step="0.000001"></div><div class="field"><label>Damga vergisi oranı (%)</label><input id="workStamp" type="text" inputmode="decimal" autocomplete="off" step="0.001"></div></div></div></details>
    <button class="btn" onclick="calcWorkplace()">Hesapla</button></div><aside class="result-shell"><h3 class="result-title">Hesaplama sonucu</h3><div class="result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>Bilgileri girin ve hesapla butonuna basın.</div><div id="workResult" class="result hidden"></div></aside></div>
   </div>
  </section>
 
  <section class="panel" id="central">
   <div class="card"><div class="calc-layout"><div class="calc-form"><h2>Merkezi sistem güvence bedeli</h2><p class="sub">Bağımsız birim sayısını girin. Güvence bedeli ve damga vergisi otomatik hesaplanır.</p>
-   <div class="grid"><div class="field"><label>BBS adedi</label><input id="centralBbs" type="number" min="1" value="1"></div></div>
-   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Birim bedel (₺)</label><input id="centralUnit" type="number" value="3599" step="0.01"></div><div class="field"><label>Damga vergisi (%)</label><input id="centralStamp" type="number" value="0.948" step="0.001"></div></div></div></details>
+   <div class="grid"><div class="field"><label>BBS adedi</label><input id="centralBbs" type="text" inputmode="numeric" autocomplete="off" min="1" value="1"></div></div>
+   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Birim bedel (₺)</label><input id="centralUnit" type="text" inputmode="decimal" autocomplete="off" step="0.01"></div><div class="field"><label>Damga vergisi (%)</label><input id="centralStamp" type="text" inputmode="decimal" autocomplete="off" step="0.001"></div></div></div></details>
    <button class="btn" onclick="calcCentral()">Hesapla</button></div><aside class="result-shell"><h3 class="result-title">Hesaplama sonucu</h3><div class="result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>Bilgileri girin ve hesapla butonuna basın.</div><div id="centralResult" class="result hidden"></div></aside></div>
   </div>
  </section>
 
  <section class="panel" id="individual">
   <div class="card"><div class="calc-layout"><div class="calc-form"><h2>Münferit teklif fiyatı</h2><p class="sub">Teklif tutarını gir. Hesaplanan toplam tutar görüntülenir.</p>
-   <div class="field"><label>Teklif fiyatı (₺)</label><input id="offerPrice" type="number" min="0" step="0.01" placeholder="Örn. 100000"></div>
+   <div class="field"><label>Teklif fiyatı (₺)</label><input id="offerPrice" type="text" inputmode="decimal" autocomplete="off" min="0" step="0.01" placeholder="Örn. 100000"></div>
    <button class="btn" onclick="calcIndividual()">Teklifi hesapla</button></div><aside class="result-shell"><h3 class="result-title">Hesaplama sonucu</h3><div class="result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>Bilgileri girin ve hesapla butonuna basın.</div><div id="individualResult" class="result hidden" aria-live="polite"></div></aside></div>
   </div>
  </section>
@@ -169,11 +178,39 @@ body.home-active .tabs,.tabs{display:flex;gap:6px;background:var(--nav);padding:
  
 
  
- <div class="notice">Bu uygulama bağımsız bir personel yardımcı aracıdır; Enerya'nın resmî uygulaması değildir. Hesaplama sonuçlarını işlem öncesinde yürürlükteki resmî tarife ve mevzuatla doğrulayın.</div>
+ <details class="release-notes"><summary>Sürüm 2.3 · Değişiklik günlüğü</summary><p>2.3 — Girdi doğrulama, virgüllü ondalık, kalıcı tarife ayarları, sonuç paylaşımı ve teklif dökümü.</p><p>2.2 — Sade formlar ve hesaplama animasyonu.</p><p>2.1 — Mobil navigasyon ve hassas oran gösterimi.</p><p>2.0 — Yeni kurumsal arayüz ve tema seçimi.</p></details><div class="notice">Bu uygulama bağımsız bir personel yardımcı aracıdır; Enerya'nın resmî uygulaması değildir. Hesaplama sonuçlarını işlem öncesinde yürürlükteki resmî tarife ve mevzuatla doğrulayın.</div>
 </main>
 <script>
 const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2}).format(Number(n)||0);
-const val=id=>Number(document.getElementById(id).value)||0;
+const TARIFF = Object.freeze({"validFrom":null,"validUntil":null,"defaults":{"connectionBase":8066,"connectionStep":7016,"vatRate":20,"stampRate":0.948,"gStampRate":0.948,"workUnit":29.647106,"workStamp":0.948,"centralUnit":3599,"centralStamp":0.948},"devices":{"oven":249,"boiler":4097,"heater":498,"stove":3599},"individual":{"vat":20,"stamp":0.948}});
+function parseDecimal(raw){
+ const s=String(raw??'').trim();
+ if(!/^\d+(?:[.,]\d+)?$/.test(s))return NaN;
+ const n=Number(s.replace(',','.'));
+ return Number.isFinite(n)?n:NaN;
+}
+const wholeFields=new Set(['bbs','centralBbs','workOven','workBoiler','workHeater','a_oven','a_boiler','a_heater','a_stove']);
+const zeroAllowed=new Set(['workOven','workBoiler','workHeater','a_oven','a_boiler','a_heater','a_stove','vatRate','stampRate','gStampRate','workStamp','centralStamp']);
+const rateFields=new Set(['vatRate','stampRate','gStampRate','workStamp','centralStamp']);
+function validValue(id,n){
+ return Number.isFinite(n)&&n>=0&&(zeroAllowed.has(id)||n>0)&&(!wholeFields.has(id)||Number.isSafeInteger(n))&&(!rateFields.has(id)||n<=100);
+}
+function validateFields(ids,resultId){
+ for(const id of ids){
+  const el=document.getElementById(id),n=parseDecimal(el.value);
+  if(!validValue(id,n)){
+   const result=document.getElementById(resultId);result.classList.add('hidden');
+   const details=el.closest('details');if(details)details.open=true;
+   const label=el.closest('.field')?.querySelector('label')?.textContent||id;
+   el.setAttribute('aria-invalid','true');el.focus();
+   alert(label+': geçerli '+(wholeFields.has(id)?'bir tam sayı':'bir sayı')+' girin. '+(zeroAllowed.has(id)?'Negatif değer kullanılamaz.':'Değer sıfırdan büyük olmalıdır.')+(rateFields.has(id)?' Oran en fazla %100 olabilir.':''));
+   return false;
+  }
+  el.removeAttribute('aria-invalid');
+ }
+ return true;
+}
+const val=id=>parseDecimal(document.getElementById(id).value);
 const fmt=n=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(n);
 function tab(id){
   document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));
@@ -195,6 +232,7 @@ function bbsForArea(m){
   return m<=200?1:Math.ceil((m-200)/100)+1;
 }
 function calcConnection(){
+  if(!validateFields([document.getElementById('bbsMode').value==='area'?'area':'bbs','connectionBase','connectionStep','vatRate','stampRate'],'connectionResult'))return;
   let count;
   try{
     count=document.getElementById('bbsMode').value==='area'?bbsForArea(val('area')):Math.max(1,Math.floor(val('bbs')));
@@ -204,32 +242,36 @@ function calcConnection(){
   let stamp=base*val('stampRate')/100;
   show('connectionResult',`<div class="small">Hesaplanan bağımsız birim</div><div class="big">${count} BBS</div><div class="record">Bağlantı bedeli <b>${money(base)}</b></div><div class="record">KDV (%${fmt(val('vatRate'))}) <b>${money(vat)}</b></div><div class="record">Damga vergisi (%${new Intl.NumberFormat('tr-TR',{maximumFractionDigits:6}).format(val('stampRate'))}) <b>${money(stamp)}</b></div><div class="record">Genel toplam <b class="big">${money(base+vat+stamp)}</b></div>`);
 }
-const appliances=[['oven','Ocak',249],['boiler','Kombi',4097],['heater','Şofben',498],['stove','Soba',3599]];
-document.getElementById('applianceFields').innerHTML=appliances.map(([k,n,v])=>`<div class="field"><label>${n} adedi</label><input id="a_${k}" type="number" min="0" value="${k==='oven'?1:0}"></div>`).join('');
+const appliances=[['oven','Ocak'],['boiler','Kombi'],['heater','Şofben'],['stove','Soba']].map(([k,n])=>[k,n,TARIFF.devices[k]]);
+document.getElementById('applianceFields').innerHTML=appliances.map(([k,n,v])=>`<div class="field"><label>${n} adedi</label><input id="a_${k}" type="text" inputmode="numeric" autocomplete="off" min="0" value="${k==='oven'?1:0}"></div>`).join('');
 function calcGuarantee(){
+  if(!validateFields(['a_oven','a_boiler','a_heater','a_stove','gStampRate'],'guaranteeResult'))return;
   let base=appliances.reduce((s,[k,n,v])=>s+val('a_'+k)*v,0);
   let stamp=base*val('gStampRate')/100;
   show('guaranteeResult',`<div class="record">Güvence bedeli <b>${money(base)}</b></div><div class="record">Damga vergisi <b>${money(stamp)}</b></div><div class="record">Toplam <b class="big">${money(base+stamp)}</b></div>`);
 }
 function calcWorkplace(){
-  let appliancesTotal=val('workOven')*249+val('workBoiler')*4097+val('workHeater')*498;
+  if(!validateFields(['workHours','workCapacity','workOven','workBoiler','workHeater','workUnit','workStamp'],'workResult'))return;
+  let appliancesTotal=val('workOven')*TARIFF.devices.oven+val('workBoiler')*TARIFF.devices.boiler+val('workHeater')*TARIFF.devices.heater;
   let consumption=val('workHours')*val('workCapacity')*val('workUnit');
   let base=consumption+appliancesTotal;
   let stamp=base*val('workStamp')/100;
   show('workResult',`<div class="record">Tüketim hesabı (${fmt(val('workHours'))} × ${fmt(val('workCapacity'))} × ${fmt(val('workUnit'))}) <b>${money(consumption)}</b></div><div class="record">Cihaz güvence bedelleri <b>${money(appliancesTotal)}</b></div><div class="record">Vergisiz ara toplam <b>${money(base)}</b></div><div class="record">Damga vergisi <b>${money(stamp)}</b></div><div class="record">Genel toplam <b class="big">${money(base+stamp)}</b></div>`);
 }
 function calcCentral(){
+  if(!validateFields(['centralBbs','centralUnit','centralStamp'],'centralResult'))return;
   let base=val('centralBbs')*val('centralUnit');
   let stamp=base*val('centralStamp')/100;
   show('centralResult',`<div class="record">Güvence bedeli <b>${money(base)}</b></div><div class="record">Damga vergisi <b>${money(stamp)}</b></div><div class="record">Toplam <b class="big">${money(base+stamp)}</b></div>`);
 }
 function calcIndividual(){
+  if(!validateFields(['offerPrice'],'individualResult'))return;
   let offer=val('offerPrice');
   if(offer<=0){alert('Lütfen geçerli bir teklif fiyatı gir.');return;}
-  let stamp=offer*.948/100;
-  let vat=offer*.20;
+  let stamp=offer*TARIFF.individual.stamp/100;
+  let vat=offer*TARIFF.individual.vat/100;
   let total=offer+stamp+vat;
-  show('individualResult',`<div class="small">Hesaplanan toplam tutar</div><div class="big">${money(total)}</div>`);
+  show('individualResult',`<div class="record">Teklif tutarı <b>${money(offer)}</b></div><div class="record">KDV <b>${money(vat)}</b></div><div class="record">Damga vergisi <b>${money(stamp)}</b></div><div class="record">Genel toplam <b class="big">${money(total)}</b></div>`);
 }
 </script>
 <script>
@@ -282,6 +324,63 @@ function calcIndividual(){
  document.querySelectorAll('.calc-form').forEach(form=>{
   const cancel=()=>{const result=form.closest('.calc-layout').querySelector('.result');if(result&&pending.has(result.id))clear(result.id)};
   form.addEventListener('input',cancel);form.addEventListener('change',cancel);
+ });
+})();
+</script>
+<script>
+(function(){
+ const key='enerya-tariff-overrides-v2.3';
+ let saved={};try{const raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw&&typeof raw==='object')saved=raw}catch(e){}
+ const defaults=TARIFF.defaults;
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(saved));return true}catch(e){return false}};
+ const localize=n=>String(n).replace('.',',');
+ function notice(text){document.querySelectorAll('.tariff-message').forEach(el=>el.textContent=text)}
+ function status(){
+  const customized=Object.keys(defaults).some(id=>Object.hasOwn(saved,id));
+  notice('Tarife geçerlilik tarihi: doğrulanmadı. '+(customized?'Cihazda kayıtlı özel ayar var; ':'')+'İşlem öncesi resmî tarifeyi kontrol edin.');
+ }
+ for(const [id,value] of Object.entries(defaults)){
+  const el=document.getElementById(id);
+  const n=saved[id];
+  if(typeof n!=='number'||!validValue(id,n))delete saved[id];
+  el.value=localize(Object.hasOwn(saved,id)?saved[id]:value);
+  el.addEventListener('change',()=>{
+   const v=parseDecimal(el.value);if(!validValue(id,v))return;
+   if(v===value)delete saved[id];else saved[id]=v;
+   const ok=save();status();if(!ok)notice('Tarife geçerlilik tarihi: doğrulanmadı. Ayarlar bu cihazda kalıcı olarak kaydedilemedi.');
+  });
+ }
+ document.querySelectorAll('.advanced-settings').forEach(details=>{
+  const reset=document.createElement('button');reset.type='button';reset.className='mini-action reset-tariff';reset.textContent='Varsayılana dön';
+  details.querySelector('.advanced-content').appendChild(reset);
+  reset.addEventListener('click',()=>{
+   details.querySelectorAll('input').forEach(el=>{if(Object.hasOwn(defaults,el.id)){delete saved[el.id];el.value=localize(defaults[el.id]);el.removeAttribute('aria-invalid');el.dispatchEvent(new Event('input',{bubbles:true}))}});
+   const ok=save();status();if(!ok)notice('Tarife geçerlilik tarihi: doğrulanmadı. Ayarlar kalıcı olarak kaydedilemedi.');
+  });
+ });
+ document.querySelectorAll('.calc-form').forEach(form=>{
+  const p=document.createElement('p');p.className='tariff-message';form.appendChild(p);
+  const invalidate=e=>{if(e.target.matches('input,select')){e.target.removeAttribute('aria-invalid');form.closest('.calc-layout').querySelector('.result').classList.add('hidden')}};
+  form.addEventListener('input',invalidate);form.addEventListener('change',invalidate);
+ });
+ status();
+ const cleanUrl=new URL(location.href);if(cleanUrl.searchParams.has('utm_source')){cleanUrl.searchParams.delete('utm_source');try{history.replaceState(null,'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)}catch(e){}}
+ function shareText(result){
+  const title=result.closest('.panel').querySelector('h2').textContent;
+  const body=Array.from(result.children).filter(x=>!x.classList.contains('result-actions')&&!x.classList.contains('result-warning')).map(x=>x.innerText.trim()).join('\n');
+  return title+'\n'+body+'\nBilgilendirme amaçlıdır; resmî tarife ile doğrulanmalıdır.';
+ }
+ document.querySelectorAll('.result').forEach(result=>{
+  const observer=new MutationObserver(()=>{
+   if(result.classList.contains('hidden')||result.querySelector('.result-actions'))return;
+   const warning=document.createElement('p');warning.className='result-warning';warning.textContent='Bilgilendirme amaçlıdır. Resmî tarife ile doğrulayın.';
+   const actions=document.createElement('div');actions.className='result-actions';
+   const copy=document.createElement('button');copy.type='button';copy.className='mini-action';copy.textContent='Sonucu kopyala';
+   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText(result));copy.textContent='Kopyalandı';setTimeout(()=>copy.textContent='Sonucu kopyala',1500)}catch(e){alert('Kopyalanamadı. Sonucu elle seçip kopyalayabilirsiniz.')}});
+   const whats=document.createElement('a');whats.className='mini-action';whats.textContent='WhatsApp';whats.target='_blank';whats.rel='noopener noreferrer';whats.href='https://wa.me/?text='+encodeURIComponent(shareText(result));
+   actions.append(copy,whats);result.append(warning,actions);
+  });
+  observer.observe(result,{childList:true,attributes:true,attributeFilter:['class']});
  });
 })();
 </script>
