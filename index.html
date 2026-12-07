@@ -118,7 +118,7 @@ input[aria-invalid="true"]{border-color:#cf4520;box-shadow:0 0 0 2px #cf452022}
  <div class="mobile-nav"><label for="mobileNav">MODÜL</label><select id="mobileNav" aria-label="Hesaplama modülü seçin"><option value="home">Genel Bakış</option><option value="connection">BBS ve Bağlantı Bedeli</option><option value="guarantee">Konut Güvence Bedeli</option><option value="workplace">İşyeri Tüketim Hesabı</option><option value="central">Merkezi Sistem</option><option value="individual">Münferit Teklif</option></select></div>
 
  <section class="panel active" id="home">
-  <div class="hero"><div class="hero-copy"><span class="hero-kicker">PERSONEL ÇALIŞMA PANELİ / 2.3</span><h2><span>Enerya Antalya</span>Personel Asistanı</h2><p>Tüm hesaplamalar, tek uygulamada</p></div><div class="hero-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a8 8 0 0 0 8-8c0-4-3-7-5-9 0 4-2 5-3 6 0-4-3-7-5-9 1 5-3 8-3 12a8 8 0 0 0 8 8z"/><path d="M12 22a4 4 0 0 0 4-4c0-2-2-4-4-6-1 3-4 4-4 6a4 4 0 0 0 4 4z"/></svg></div></div>
+  <div class="hero"><div class="hero-copy"><span class="hero-kicker">PERSONEL ÇALIŞMA PANELİ / 2.4</span><h2><span>Enerya Antalya</span>Personel Asistanı</h2><p>Tüm hesaplamalar, tek uygulamada</p></div><div class="hero-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a8 8 0 0 0 8-8c0-4-3-7-5-9 0 4-2 5-3 6 0-4-3-7-5-9 1 5-3 8-3 12a8 8 0 0 0 8 8z"/><path d="M12 22a4 4 0 0 0 4-4c0-2-2-4-4-6-1 3-4 4-4 6a4 4 0 0 0 4 4z"/></svg></div></div>
   <h3 class="section-label">Hesaplama araçları</h3><div class="home-grid">
    <button class="home-tile tile-teal" onclick="tab('connection')"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg></span><span class="tile-copy"><strong>BBS ve<br>Bağlantı Bedeli</strong><small>Hızlı hesaplama</small></span></button>
    <button class="home-tile tile-amber" onclick="tab('guarantee')"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-7h6v7"/></svg></span><span class="tile-copy"><strong>Konut<br>Güvence Bedeli</strong><small>Güvence hesabı</small></span></button>
@@ -179,7 +179,7 @@ input[aria-invalid="true"]{border-color:#cf4520;box-shadow:0 0 0 2px #cf452022}
  
 
  
- <details class="release-notes"><summary>Sürüm 2.3 · Değişiklik günlüğü</summary><p>2.3 — Girdi doğrulama, virgüllü ondalık, kalıcı tarife ayarları, sonuç paylaşımı ve teklif dökümü.</p><p>2.2 — Sade formlar ve hesaplama animasyonu.</p><p>2.1 — Mobil navigasyon ve hassas oran gösterimi.</p><p>2.0 — Yeni kurumsal arayüz ve tema seçimi.</p></details><div class="notice">Bu uygulama bağımsız bir personel yardımcı aracıdır; Enerya'nın resmî uygulaması değildir. Hesaplama sonuçlarını işlem öncesinde yürürlükteki resmî tarife ve mevzuatla doğrulayın.</div>
+ <details class="release-notes"><summary>Sürüm 2.4 · Değişiklik günlüğü</summary><p>2.4 — WhatsApp ve kopyalama için düzenli hesaplama özeti; hassas vergi oranları.</p><p>2.3 — Girdi doğrulama, virgüllü ondalık, kalıcı tarife ayarları, sonuç paylaşımı ve teklif dökümü.</p><p>2.2 — Sade formlar ve hesaplama animasyonu.</p><p>2.1 — Mobil navigasyon ve hassas oran gösterimi.</p><p>2.0 — Yeni kurumsal arayüz ve tema seçimi.</p></details><div class="notice">Bu uygulama bağımsız bir personel yardımcı aracıdır; Enerya'nın resmî uygulaması değildir. Hesaplama sonuçlarını işlem öncesinde yürürlükteki resmî tarife ve mevzuatla doğrulayın.</div>
 </main>
 <script>
 const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2}).format(Number(n)||0);
@@ -249,7 +249,7 @@ function calcGuarantee(){
   if(!validateFields(['a_oven','a_boiler','a_heater','a_stove','gStampRate'],'guaranteeResult'))return;
   let base=appliances.reduce((s,[k,n,v])=>s+val('a_'+k)*v,0);
   let stamp=base*val('gStampRate')/100;
-  show('guaranteeResult',`<div class="record">Güvence bedeli <b>${money(base)}</b></div><div class="record">Damga vergisi <b>${money(stamp)}</b></div><div class="record">Toplam <b class="big">${money(base+stamp)}</b></div>`);
+  show('guaranteeResult',`<div class="record">Güvence bedeli <b>${money(base)}</b></div><div class="record">Damga vergisi (%${fmt(val('gStampRate'))}) <b>${money(stamp)}</b></div><div class="record">Toplam <b class="big">${money(base+stamp)}</b></div>`);
 }
 function calcWorkplace(){
   if(!validateFields(['workHours','workCapacity','workOven','workBoiler','workHeater','workUnit','workStamp'],'workResult'))return;
@@ -257,13 +257,13 @@ function calcWorkplace(){
   let consumption=val('workHours')*val('workCapacity')*val('workUnit');
   let base=consumption+appliancesTotal;
   let stamp=base*val('workStamp')/100;
-  show('workResult',`<div class="record">Tüketim hesabı (${fmt(val('workHours'))} × ${fmt(val('workCapacity'))} × ${fmt(val('workUnit'))}) <b>${money(consumption)}</b></div><div class="record">Cihaz güvence bedelleri <b>${money(appliancesTotal)}</b></div><div class="record">Vergisiz ara toplam <b>${money(base)}</b></div><div class="record">Damga vergisi <b>${money(stamp)}</b></div><div class="record">Genel toplam <b class="big">${money(base+stamp)}</b></div>`);
+  show('workResult',`<div class="record">Tüketim hesabı (${fmt(val('workHours'))} × ${fmt(val('workCapacity'))} × ${fmt(val('workUnit'))}) <b>${money(consumption)}</b></div><div class="record">Cihaz güvence bedelleri <b>${money(appliancesTotal)}</b></div><div class="record">Vergisiz ara toplam <b>${money(base)}</b></div><div class="record">Damga vergisi (%${fmt(val('workStamp'))}) <b>${money(stamp)}</b></div><div class="record">Genel toplam <b class="big">${money(base+stamp)}</b></div>`);
 }
 function calcCentral(){
   if(!validateFields(['centralBbs','centralUnit','centralStamp'],'centralResult'))return;
   let base=val('centralBbs')*val('centralUnit');
   let stamp=base*val('centralStamp')/100;
-  show('centralResult',`<div class="record">Güvence bedeli <b>${money(base)}</b></div><div class="record">Damga vergisi <b>${money(stamp)}</b></div><div class="record">Toplam <b class="big">${money(base+stamp)}</b></div>`);
+  show('centralResult',`<div class="record">Güvence bedeli <b>${money(base)}</b></div><div class="record">Damga vergisi (%${fmt(val('centralStamp'))}) <b>${money(stamp)}</b></div><div class="record">Toplam <b class="big">${money(base+stamp)}</b></div>`);
 }
 function calcIndividual(){
   if(!validateFields(['offerPrice'],'individualResult'))return;
@@ -272,7 +272,7 @@ function calcIndividual(){
   let stamp=offer*TARIFF.individual.stamp/100;
   let vat=offer*TARIFF.individual.vat/100;
   let total=offer+stamp+vat;
-  show('individualResult',`<div class="record">Teklif tutarı <b>${money(offer)}</b></div><div class="record">KDV <b>${money(vat)}</b></div><div class="record">Damga vergisi <b>${money(stamp)}</b></div><div class="record">Genel toplam <b class="big">${money(total)}</b></div>`);
+  show('individualResult',`<div class="record">Teklif tutarı <b>${money(offer)}</b></div><div class="record">KDV (%${fmt(TARIFF.individual.vat)}) <b>${money(vat)}</b></div><div class="record">Damga vergisi (%${fmt(TARIFF.individual.stamp)}) <b>${money(stamp)}</b></div><div class="record">Genel toplam <b class="big">${money(total)}</b></div>`);
 }
 </script>
 <script>
@@ -366,10 +366,29 @@ function calcIndividual(){
  });
  status();
  const cleanUrl=new URL(location.href);if(cleanUrl.searchParams.has('utm_source')){cleanUrl.searchParams.delete('utm_source');try{history.replaceState(null,'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)}catch(e){}}
- function shareText(result){
-  const title=result.closest('.panel').querySelector('h2').textContent;
-  const body=Array.from(result.children).filter(x=>!x.classList.contains('result-actions')&&!x.classList.contains('result-warning')).map(x=>x.innerText.trim()).join('\n');
-  return title+'\n'+body+'\nBilgilendirme amaçlıdır; resmî tarife ile doğrulanmalıdır.';
+ function shareText(result,whatsapp=false){
+  const panel=result.closest('.panel');
+  const titles={connection:'ABONE BAĞLANTI BEDELİ',guarantee:'KONUT GÜVENCE BEDELİ',workplace:'İŞYERİ TÜKETİM GÜVENCE BEDELİ',central:'MERKEZİ SİSTEM GÜVENCE BEDELİ',individual:'MÜNFERİT TEKLİF HESAPLAMASI'};
+  const title=titles[panel.id]||panel.querySelector('h2').textContent.toLocaleUpperCase('tr-TR');
+  const bold=text=>whatsapp?'*'+text+'*':text;
+  const italic=text=>whatsapp?'_'+text+'_':text;
+  const normalize=text=>String(text||'').replace(/\s+/g,' ').trim();
+  const amount=text=>normalize(text).replace(/₺\s*/g,'').trim()+' TL';
+  const sep='━━━━━━━━━━━━━━━';
+  const lines=[bold('🔥 ENERYA ANTALYA'),bold(title),'',sep];
+  let total='';
+  const bbs=result.querySelector(':scope > .big');
+  if(bbs)lines.push('Bağımsız birim: '+normalize(bbs.textContent));
+  for(const record of result.querySelectorAll('.record')){
+   const value=record.querySelector('b');if(!value)continue;
+   let label=normalize(Array.from(record.childNodes).filter(node=>node!==value).map(node=>node.textContent).join(' '));
+   if(value.classList.contains('big')||record.classList.contains('result-total')){total='GENEL TOPLAM: '+amount(value.textContent);continue}
+   if(label==='Teklif tutarı')label='Teklif bedeli';
+   lines.push(label+': '+amount(value.textContent));
+  }
+  if(total)lines.push(sep,'',bold(total),'',sep);
+  lines.push('',italic('Bilgilendirme amaçlıdır. Resmî tarife ile doğrulanmalıdır.'),italic('Personel Asistanı v2.4 · Bağımsız yardımcı araç'));
+  return lines.join('\n');
  }
  document.querySelectorAll('.result').forEach(result=>{
   const observer=new MutationObserver(()=>{
@@ -379,7 +398,7 @@ function calcIndividual(){
    const actions=document.createElement('div');actions.className='result-actions';
    const copy=document.createElement('button');copy.type='button';copy.className='mini-action';copy.textContent='Sonucu kopyala';
    copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText(result));copy.textContent='Kopyalandı';setTimeout(()=>copy.textContent='Sonucu kopyala',1500)}catch(e){alert('Kopyalanamadı. Sonucu elle seçip kopyalayabilirsiniz.')}});
-   const whats=document.createElement('a');whats.className='mini-action';whats.textContent='WhatsApp';whats.target='_blank';whats.rel='noopener noreferrer';whats.href='https://wa.me/?text='+encodeURIComponent(shareText(result));
+   const whats=document.createElement('a');whats.className='mini-action';whats.textContent='WhatsApp';whats.target='_blank';whats.rel='noopener noreferrer';whats.href='https://wa.me/?text='+encodeURIComponent(shareText(result,true));
    actions.append(copy,whats);result.append(warning,actions);
   });
   observer.observe(result,{childList:true,attributes:true,attributeFilter:['class']});
