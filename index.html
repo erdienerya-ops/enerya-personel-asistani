@@ -61,6 +61,39 @@ body.home-active .tabs,.tabs{display:flex;gap:6px;background:var(--nav);padding:
 }
 @media(max-width:340px){.home-grid{grid-template-columns:1fr}.home-tile{flex-direction:row;align-items:center;min-height:76px}.home-tile:after{top:50%;transform:translateY(-50%)}.topline{align-items:flex-start}.mobile-nav label{font-size:10px}}
 
+
+/* v2.2: compact forms and calculation feedback */
+.advanced-settings{border:1px solid var(--line);background:var(--panel2);border-radius:11px;margin:6px 0 15px}
+.advanced-settings summary{display:flex;align-items:center;gap:9px;padding:12px 13px;cursor:pointer;font-size:13px;font-weight:650;color:var(--muted);list-style:none;min-height:44px}
+.advanced-settings summary::-webkit-details-marker{display:none}
+.advanced-settings summary svg{width:19px;height:19px;color:var(--accent);flex:none}
+.advanced-settings summary:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 3px 3px 4px;transition:transform .18s}
+.advanced-settings[open] summary:after{transform:rotate(225deg);margin-bottom:-3px}
+.advanced-hint{margin-left:auto;font-size:10px;font-weight:500;color:var(--muted)}
+.advanced-content{border-top:1px solid var(--line);padding:12px 13px 3px}
+.advanced-content p{margin:0 0 12px}
+.advanced-content .field{margin-bottom:12px}
+.advanced-settings summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+.calc-form .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px}
+.calc-form .btn.is-calculating{cursor:progress;opacity:.93}
+.calc-form .btn.is-calculating:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#ffffff28 50%,transparent 80%);animation:calc-shimmer .48s ease-out both;pointer-events:none}
+.calc-spinner{display:inline-block;width:17px;height:17px;border:2px solid #ffffff70;border-top-color:#fff;border-radius:50%;animation:calc-spin .6s linear infinite;flex:none}
+.result-shell.is-calculating .result-placeholder{display:none}
+.calc-status{display:none;color:var(--muted);font-size:13px;padding:28px 8px;text-align:center}
+.result-shell.is-calculating .calc-status{display:block}
+.calc-status i{display:block;height:4px;width:75%;max-width:160px;margin:14px auto 0;background:var(--line);border-radius:99px;overflow:hidden}
+.calc-status i:after{content:"";display:block;height:100%;background:var(--accent);border-radius:99px;animation:calc-progress .42s ease-out both;transform-origin:left}
+.result.just-calculated{animation:calc-reveal .36s cubic-bezier(.2,.75,.25,1) both}
+.result.just-calculated .big:last-child{animation:calc-emphasis .5s ease-out both}
+@keyframes calc-spin{to{transform:rotate(360deg)}}
+@keyframes calc-shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes calc-progress{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+@keyframes calc-reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes calc-emphasis{0%{opacity:.55;transform:translateY(3px)}100%{opacity:1;transform:none}}
+@media(max-width:600px){.advanced-hint{font-size:10px}.advanced-content .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.advanced-content input{padding:9px;min-width:0}.advanced-content .field label{font-size:11px}}
+@media(max-width:340px){.advanced-hint{display:none}.advanced-content .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.calc-spinner,.calc-status i:after,.calc-form .btn.is-calculating:after,.result.just-calculated,.result.just-calculated .big:last-child{animation:none!important}}
+
 </style>
 </head>
 <body class="home-active">
@@ -75,7 +108,7 @@ body.home-active .tabs,.tabs{display:flex;gap:6px;background:var(--nav);padding:
  <div class="mobile-nav"><label for="mobileNav">MODÜL</label><select id="mobileNav" aria-label="Hesaplama modülü seçin"><option value="home">Genel Bakış</option><option value="connection">BBS ve Bağlantı Bedeli</option><option value="guarantee">Konut Güvence Bedeli</option><option value="workplace">İşyeri Tüketim Hesabı</option><option value="central">Merkezi Sistem</option><option value="individual">Münferit Teklif</option></select></div>
 
  <section class="panel active" id="home">
-  <div class="hero"><div class="hero-copy"><span class="hero-kicker">PERSONEL ÇALIŞMA PANELİ / 2.0</span><h2><span>Enerya Antalya</span>Personel Asistanı</h2><p>Tüm hesaplamalar, tek uygulamada</p></div><div class="hero-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a8 8 0 0 0 8-8c0-4-3-7-5-9 0 4-2 5-3 6 0-4-3-7-5-9 1 5-3 8-3 12a8 8 0 0 0 8 8z"/><path d="M12 22a4 4 0 0 0 4-4c0-2-2-4-4-6-1 3-4 4-4 6a4 4 0 0 0 4 4z"/></svg></div></div>
+  <div class="hero"><div class="hero-copy"><span class="hero-kicker">PERSONEL ÇALIŞMA PANELİ / 2.2</span><h2><span>Enerya Antalya</span>Personel Asistanı</h2><p>Tüm hesaplamalar, tek uygulamada</p></div><div class="hero-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a8 8 0 0 0 8-8c0-4-3-7-5-9 0 4-2 5-3 6 0-4-3-7-5-9 1 5-3 8-3 12a8 8 0 0 0 8 8z"/><path d="M12 22a4 4 0 0 0 4-4c0-2-2-4-4-6-1 3-4 4-4 6a4 4 0 0 0 4 4z"/></svg></div></div>
   <h3 class="section-label">Hesaplama araçları</h3><div class="home-grid">
    <button class="home-tile tile-teal" onclick="tab('connection')"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg></span><span class="tile-copy"><strong>BBS ve<br>Bağlantı Bedeli</strong><small>Hızlı hesaplama</small></span></button>
    <button class="home-tile tile-amber" onclick="tab('guarantee')"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-7h6v7"/></svg></span><span class="tile-copy"><strong>Konut<br>Güvence Bedeli</strong><small>Güvence hesabı</small></span></button>
@@ -92,10 +125,11 @@ body.home-active .tabs,.tabs{display:flex;gap:6px;background:var(--nav);padding:
  </section>
 
  <section class="panel" id="connection">
-  <div class="card"><div class="calc-layout"><div class="calc-form"><h2>Abone bağlantı bedeli</h2><p class="sub">Excel'deki BBS tablosu ve formül: 1 BBS için temel bedel + her ilave BBS için artış. Vergi ve damga vergisi ayrıca hesaplanır.</p>
+  <div class="card"><div class="calc-layout"><div class="calc-form"><h2>Abone bağlantı bedeli</h2><p class="sub">BBS adedini veya toplam alanı girin. Bağlantı bedeli ve vergiler otomatik hesaplanır.</p>
    <div class="grid"><div class="field"><label>Bağımsız birim sayısı (BBS)</label><input id="bbs" type="number" min="1" value="1"></div><div class="field"><label>veya toplam alan (m²)</label><input id="area" type="number" min="0" placeholder="Örn. 245"></div></div>
    <div class="field"><label>Hesaplama tercihi</label><select id="bbsMode"><option value="bbs">BBS adedine göre</option><option value="area">m² değerinden BBS bul</option></select></div>
-   <div class="grid"><div class="field"><label>Bağlantı bedeli (₺)</label><input id="connectionBase" type="number" value="8066" step="0.01"></div><div class="field"><label>Her ilave BBS (₺)</label><input id="connectionStep" type="number" value="7016" step="0.01"></div><div class="field"><label>KDV oranı (%)</label><input id="vatRate" type="number" value="20" step="0.01"></div><div class="field"><label>Damga vergisi oranı (%)</label><input id="stampRate" type="number" value="0.948" step="0.001"></div></div>
+   
+   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Bağlantı bedeli (₺)</label><input id="connectionBase" type="number" value="8066" step="0.01"></div><div class="field"><label>Her ilave BBS (₺)</label><input id="connectionStep" type="number" value="7016" step="0.01"></div><div class="field"><label>KDV oranı (%)</label><input id="vatRate" type="number" value="20" step="0.01"></div><div class="field"><label>Damga vergisi oranı (%)</label><input id="stampRate" type="number" value="0.948" step="0.001"></div></div></div></details>
    <button class="btn" onclick="calcConnection()">Hesapla</button></div><aside class="result-shell"><h3 class="result-title">Hesaplama sonucu</h3><div class="result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>Bilgileri girin ve hesapla butonuna basın.</div><div id="connectionResult" class="result hidden" aria-live="polite"></div></aside></div>
   </div>
   <div class="card"><h2>m² → BBS tablosu</h2><p class="sub">Excel'deki aralıklar: 0–200 m² = 1 BBS; sonraki her 100 m² için 1 BBS artar.</p><div class="small">201–300 = 2 BBS · 301–400 = 3 BBS · 401–500 = 4 BBS · 501–600 = 5 BBS …</div></div>
@@ -103,21 +137,24 @@ body.home-active .tabs,.tabs{display:flex;gap:6px;background:var(--nav);padding:
 
  <section class="panel" id="guarantee">
   <div class="card"><div class="calc-layout"><div class="calc-form"><h2>Konut güvence bedeli</h2><p class="sub">Cihaz adetlerini seç. Güvence bedeli ve damga vergisi ayrı gösterilir.</p>
-   <div class="grid" id="applianceFields"></div><div class="field"><label>Damga vergisi oranı (%)</label><input id="gStampRate" type="number" value="0.948" step="0.001"></div>
+   <div class="grid" id="applianceFields"></div>
+   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Damga vergisi oranı (%)</label><input id="gStampRate" type="number" value="0.948" step="0.001"></div></div></div></details>
    <button class="btn" onclick="calcGuarantee()">Güvence bedelini hesapla</button></div><aside class="result-shell"><h3 class="result-title">Hesaplama sonucu</h3><div class="result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>Bilgileri girin ve hesapla butonuna basın.</div><div id="guaranteeResult" class="result hidden"></div></aside></div>
   </div>
  </section>
 
  <section class="panel" id="workplace">
-  <div class="card"><div class="calc-layout"><div class="calc-form"><h2>İşyeri tüketim güvence bedeli</h2><p class="sub">Excel formülü: (çalışma saati × kapasite × güncel birim fiyat + cihaz güvence bedelleri) × damga vergisi katsayısı.</p>
-   <div class="grid"><div class="field"><label>Çalışma saati</label><input id="workHours" type="number" value="300" step="1"></div><div class="field"><label>Kapasite</label><input id="workCapacity" type="number" value="12.8" step="0.01"></div><div class="field"><label>Güncel birim fiyat</label><input id="workUnit" type="number" value="29.647106" step="0.000001"></div><div class="field"><label>Ocak adedi</label><input id="workOven" type="number" value="2" min="0"></div><div class="field"><label>Kombi adedi</label><input id="workBoiler" type="number" value="0" min="0"></div><div class="field"><label>Şofben adedi</label><input id="workHeater" type="number" value="1" min="0"></div><div class="field"><label>Damga vergisi oranı (%)</label><input id="workStamp" type="number" value="0.948" step="0.001"></div></div>
+  <div class="card"><div class="calc-layout"><div class="calc-form"><h2>İşyeri tüketim güvence bedeli</h2><p class="sub">Çalışma süresi, kapasite ve cihaz adetlerini girin. Güvence bedeli otomatik hesaplanır.</p>
+   <div class="grid"><div class="field"><label>Çalışma saati</label><input id="workHours" type="number" value="300" step="1"></div><div class="field"><label>Kapasite</label><input id="workCapacity" type="number" value="12.8" step="0.01"></div><div class="field"><label>Ocak adedi</label><input id="workOven" type="number" value="2" min="0"></div><div class="field"><label>Kombi adedi</label><input id="workBoiler" type="number" value="0" min="0"></div><div class="field"><label>Şofben adedi</label><input id="workHeater" type="number" value="1" min="0"></div></div>
+   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Güncel birim fiyat</label><input id="workUnit" type="number" value="29.647106" step="0.000001"></div><div class="field"><label>Damga vergisi oranı (%)</label><input id="workStamp" type="number" value="0.948" step="0.001"></div></div></div></details>
    <button class="btn" onclick="calcWorkplace()">Hesapla</button></div><aside class="result-shell"><h3 class="result-title">Hesaplama sonucu</h3><div class="result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>Bilgileri girin ve hesapla butonuna basın.</div><div id="workResult" class="result hidden"></div></aside></div>
   </div>
  </section>
 
  <section class="panel" id="central">
-  <div class="card"><div class="calc-layout"><div class="calc-form"><h2>Merkezi sistem güvence bedeli</h2><p class="sub">Excel'deki birim güvence bedeli 3.599 ₺. BBS adedi ile çarpılır ve damga vergisi eklenir.</p>
-   <div class="grid"><div class="field"><label>BBS adedi</label><input id="centralBbs" type="number" min="1" value="1"></div><div class="field"><label>Birim bedel (₺)</label><input id="centralUnit" type="number" value="3599" step="0.01"></div><div class="field"><label>Damga vergisi (%)</label><input id="centralStamp" type="number" value="0.948" step="0.001"></div></div>
+  <div class="card"><div class="calc-layout"><div class="calc-form"><h2>Merkezi sistem güvence bedeli</h2><p class="sub">Bağımsız birim sayısını girin. Güvence bedeli ve damga vergisi otomatik hesaplanır.</p>
+   <div class="grid"><div class="field"><label>BBS adedi</label><input id="centralBbs" type="number" min="1" value="1"></div></div>
+   <details class="advanced-settings"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel2)"/><circle cx="16" cy="12" r="2" fill="var(--panel2)"/><circle cx="10" cy="18" r="2" fill="var(--panel2)"/></svg><span>Gelişmiş ayarlar</span><span class="advanced-hint">Tarife ve vergi</span></summary><div class="advanced-content"><p class="small">Yalnızca güncel tarife veya oran değiştiğinde düzenleyin.</p><div class="grid"><div class="field"><label>Birim bedel (₺)</label><input id="centralUnit" type="number" value="3599" step="0.01"></div><div class="field"><label>Damga vergisi (%)</label><input id="centralStamp" type="number" value="0.948" step="0.001"></div></div></div></details>
    <button class="btn" onclick="calcCentral()">Hesapla</button></div><aside class="result-shell"><h3 class="result-title">Hesaplama sonucu</h3><div class="result-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>Bilgileri girin ve hesapla butonuna basın.</div><div id="centralResult" class="result hidden"></div></aside></div>
   </div>
  </section>
@@ -205,6 +242,47 @@ function calcIndividual(){
  setTheme(saved==='dark');button.addEventListener('click',()=>setTheme(root.dataset.theme!=='dark'));
  document.querySelectorAll('.field').forEach(field=>{const label=field.querySelector('label'),input=field.querySelector('input,select');if(label&&input&&input.id)label.htmlFor=input.id});
  document.querySelectorAll('.result').forEach(el=>el.setAttribute('aria-live','polite'));
+})();
+</script>
+<script>
+(function(){
+ const originalShow=show;
+ const pending=new Map();
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ function clear(id){
+  const p=pending.get(id);if(!p)return;
+  clearTimeout(p.timer);pending.delete(id);
+  p.button.disabled=false;p.button.classList.remove('is-calculating');p.button.innerHTML=p.label;
+  p.shell.classList.remove('is-calculating');p.shell.removeAttribute('aria-busy');
+ }
+ document.querySelectorAll('.result-shell').forEach(shell=>{
+  const status=document.createElement('div');status.className='calc-status';status.setAttribute('aria-hidden','true');status.innerHTML='Hesaplanıyor…<i></i>';shell.appendChild(status);
+ });
+ show=function(id,markup){
+  const result=document.getElementById(id),panel=result.closest('.panel'),button=panel.querySelector('.calc-form .btn'),shell=result.closest('.result-shell');
+  if(!button||!shell){originalShow(id,markup);return}
+  clear(id);
+  function reveal(){
+   clear(id);
+   result.classList.remove('just-calculated');
+   originalShow(id,markup);
+   if(!reduced.matches){void result.offsetWidth;result.classList.add('just-calculated')}
+   if(panel.classList.contains('active')&&window.matchMedia('(max-width:600px)').matches&&shell.getBoundingClientRect().top>window.innerHeight-120){
+    shell.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'center'});
+   }
+  }
+  if(reduced.matches){reveal();return}
+  const label=button.innerHTML;
+  button.disabled=true;button.classList.add('is-calculating');
+  button.innerHTML='<span class="calc-spinner" aria-hidden="true"></span>Hesaplanıyor…';
+  result.classList.add('hidden');result.classList.remove('just-calculated');
+  shell.classList.add('is-calculating');shell.setAttribute('aria-busy','true');
+  pending.set(id,{timer:setTimeout(reveal,420),button,shell,label});
+ };
+ document.querySelectorAll('.calc-form').forEach(form=>{
+  const cancel=()=>{const result=form.closest('.calc-layout').querySelector('.result');if(result&&pending.has(result.id))clear(result.id)};
+  form.addEventListener('input',cancel);form.addEventListener('change',cancel);
+ });
 })();
 </script>
 </body></html>
