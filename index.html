@@ -228,13 +228,29 @@ input:focus,select:focus{outline:2px solid var(--electric);outline-offset:1px;bo
 @media(min-width:1024px){.hero{min-height:310px}.hero-asset{margin-right:0;width:110px;height:110px}}
 @media(max-width:600px){.hero{min-height:235px;padding:22px 17px;align-items:center;margin-bottom:6px}.hero .antalya-photo{object-position:72% 44%}.hero:before{background:linear-gradient(90deg,#071523ef,#071523bb 43%,#07152328 100%),linear-gradient(0deg,#071523b0,transparent 68%)}.hero-asset{width:53px;height:53px;position:absolute;bottom:14px;right:14px;align-self:auto;margin:0;border-radius:12px}.hero-copy{max-width:100%;padding-bottom:3px}.hero p{max-width:250px}.antalya-caption{max-width:calc(100% - 55px);font-size:9px}.photo-credit{font-size:9px;margin-bottom:18px}}
 
+
+/* 3.4 — WhatsApp image sharing */
+.result-actions .share-image{grid-column:1/-1;background:#25d366;color:#092b19;border-color:#25d366;font-weight:800;min-height:48px}
+.result-actions .share-image:hover{background:#4ae482;color:#092b19}
+.result-actions .share-image:before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m3 17 5-5 4 4 4-6 5 7'/%3E%3C/svg%3E")}
+.share-dialog{width:min(560px,calc(100% - 24px));max-height:92dvh;overflow:auto;border:1px solid #39556b;border-radius:22px;padding:19px;background:#101f32;color:#f5f8fc;box-shadow:0 24px 80px #0008}
+.share-dialog::backdrop{background:#030b15bb;backdrop-filter:blur(5px)}
+.share-dialog header{position:static;background:none;padding:0;box-shadow:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.share-dialog h2{font-size:19px;margin:0}.share-dialog p{color:#b6c8d8;font-size:12px;line-height:1.5}
+.share-dialog .close-share{background:#23394c;color:white;border:0;border-radius:10px;font-size:22px;width:38px;height:38px;cursor:pointer}
+.share-dialog img{display:block;width:auto;max-width:100%;max-height:54dvh;margin:12px auto;border-radius:12px;object-fit:contain}
+.share-dialog .share-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-dialog .share-controls button{min-height:45px;border:1px solid #39556b;background:#21384a;color:#fff;font:inherit;font-size:13px;font-weight:700;border-radius:10px;cursor:pointer;padding:10px}
+.share-dialog .share-controls button:first-child{grid-column:1/-1;background:#25d366;color:#092b19;border-color:#25d366}
+.share-dialog .share-controls button:disabled{opacity:.45;cursor:not-allowed}
+
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@400;500;600;700&amp;display=swap">
 </head>
 <body class="home-active">
 <header>
  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a8 8 0 0 0 8-8c0-4-3-7-5-9 0 4-2 5-3 6 0-4-3-7-5-9 1 5-3 8-3 12a8 8 0 0 0 8 8z"/><path d="M12 22a4 4 0 0 0 4-4c0-2-2-4-4-6-1 3-4 4-4 6a4 4 0 0 0 4 4z"/></svg></div><div><h1>ENERYA ANTALYA</h1><p>PERSONEL ASİSTANI</p></div><div class="brand-tools"><button type="button" class="theme-toggle" id="themeToggle" aria-label="Koyu temaya geç" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13.2A9 9 0 0 1 10.8 3.2 9 9 0 1 0 20.8 13.2z"/></svg><span>Koyu tema</span></button></div></div>
-<div class="sidebar-signature"><strong>Erdi Toklu</strong>tarafından geliştirilmiştir</div><span class="sidebar-version">v3.3</span>
+<div class="sidebar-signature"><strong>Erdi Toklu</strong>tarafından geliştirilmiştir</div><span class="sidebar-version">v3.4</span>
 <div class="mobile-nav"><label for="mobileNav">MODÜL</label><select id="mobileNav" aria-label="Hesaplama modülü seçin"><option value="home">Genel Bakış</option><option value="connection">BBS ve Bağlantı Bedeli</option><option value="guarantee">Konut Güvence Bedeli</option><option value="workplace">İşyeri Tüketim Hesabı</option><option value="central">Merkezi Sistem</option><option value="individual">Münferit Teklif</option></select></div>
 </header>
 <main>
@@ -267,7 +283,7 @@ input:focus,select:focus{outline:2px solid var(--electric);outline-offset:1px;bo
 <path d="M0 385q186-29 312 17t321 9q183-27 282 10t285-30V440H0Z" fill="#081c2b"/>
 <g fill="#0a2634"><use href="#ant-pine" transform="translate(1158 302) scale(1.65)"/><use href="#ant-pine" transform="translate(1110 328) scale(1.25)"/><use href="#ant-pine" transform="translate(1189 285) scale(2.3)"/><use href="#ant-pine" transform="translate(1035 347) scale(.9)"/><use href="#ant-pine" transform="translate(80 327) scale(1.2)"/><use href="#ant-pine" transform="translate(18 313) scale(1.9)"/></g>
 <g fill="#071a27"><use href="#ant-pine" transform="translate(1166 356) scale(1.8)"/><use href="#ant-pine" transform="translate(1098 378) scale(1.25)"/><use href="#ant-pine" transform="translate(1200 330) scale(2.4)"/><use href="#ant-pine" transform="translate(1012 388) scale(.85)"/></g>
-</svg><img class="antalya-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg/1280px-Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg" alt="" aria-hidden="true" width="1280" height="720" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.style.display='none'"><div class="hero-copy"><span class="hero-kicker">PERSONEL ÇALIŞMA PANELİ · SÜRÜM 3.3</span><h2>Enerya Antalya<br>Personel Asistanı</h2><p>Doğal gaz işlemleri için tek çalışma alanı.</p><div class="hero-meta"><span>Hızlı hesaplama</span></div><span class="antalya-caption">Konyaaltı · Beydağları · Akdeniz</span></div><img class="hero-asset" src="data:image/webp;base64,UklGRqgFAABXRUJQVlA4IJwFAACQJQCdASrIAMgAPqVSpk0mJSOiI3VZGMAUiWVu4XHg3IAc0/HEIuwB6T9uD5gPNw05PehmltzrmBn9UKaTy4ihgTowKSG9x/uKSAnRgTl4VSMapHCfPp1UHsRRUchfIwk2GuBn5IKU6fl08nyoGLghpa2UGdmzpUsnLxOiQpQ4IAFBoY3Ob9ZxmovHLkPnlBMfsMCPzvtwIgK6t9FrfyUeCPax8nsi5oTb8JzqVMuy5KdEUzXFrOyNZ89XjC0AYWz7sx3vWPb/V1x83VCgTsi8m0FlVaxf4ZSlszJ9tQNJ7BijowFr3cxZNj9K6/QiNOTja8pNcsZHxROGVxkxxpU5OhRQxHKkSAnK9eA/BK/5N/ZSuKvdG3hsld41fS384Nu8HLTKljYYINhlSxsMCp7QbaXfUQAA/v5pnJtqoaCWZbnMZCpzGsgnRG53gKeK1OO3W5skzYUZfJlJ22Bmi6c7Hv3hIv9a2S0Wxnx3T/OsC52l4cdWvUneCc8xlqKjcRJJNdKQm/q5d/ZKJrnW6QhjczPjL6i4y8L7GUbOfrHX4EADXQuloWBBuAswKsT7myUturldzMF1vmo3OoMcoKYorSiJKjicZIjo5RX3z3ehoi9kgS+VbeAYu6/fQN/N7HauGydhtZ7r7Lh+9C0mS+cvtyBLQqyORBANaMAJEuwU4FWpumzV9+agRb0DIRXUQPaalYqcw3bOfdpr5bg5yjMAMbw2q/QmmgE/z+Y+fMwwNEP8S9JUbe3g5gt04CkTl2t/xPdXklsiusOsVEnvb+vCttwqR+fmviTV+IsfyYR4Fxtpvxkh+ER9Altby5wLF9NEn+vHGXiKFdGS2TdZmN9ReubBO67CB+ZSlZsd1L23C7NwgGwlL5qRfIE0i1L8enSLkGtZdcjW6r9rEiOvOkUFQLMBi/BtjOyUjD5xSSAf+fmwtRyM6ZGVh0kWXmik1m5vxX1HSRd+vzd99Xo11ZhuvEgfHHbtgnyQAPXgnS0zQ0+jyWSLlGaO+wMPTIzcfz6NGQG9OicduSsWKYTtJ4tnRb7BkiqNGl/v2eFPCFRpD7bT3QqcYO3+bVsiUo0lrJGIoPYhgZne0AHhn9vkh4vRPbQvCz6sIY2z5XcCxp7nf+y3bfaVrvipUeDvzh0WX1kGdgIY5V63O4uWXo38T8j6A5G2fX5BSY5HNWr213yvtNw06Q52GiIFFYKveVARCtkqTJ/DoR617HWnwENDnK6zMfa8k4Cw0UAZTayMJQ8ctnbyb5uq33WrN1ri1A/4tM187UcOQxvkhrq5T0/hHSemhJwbqU9ql/lCjA1E6nMQvcOwSlqZbipI6IHruOa9gecaQQs77tpnIe6sQtuVnnkfjec5kRkPeYm7TDUvLM2PH1P/pGp6VpcDP4yR/k3SLzH7+1gDOzhkEnFv2cNvsAObQCG1ToK5/JYVO8Rk6Gc5f+4b9DyoYKvL5IhbQX5vCR2p43PVZYb8KIhj4UhkziBG6ItIk786uecAuFyuTKdaM83r9dALscMf11tRebFGYssc6WOk2NpqbClhBsYK5bMcrg9sI1ihr9CBsMLOUtKeUBi8bE2f91s5Jp+kHDKVKsMKBIL/9DNQLSKBH2sPkNB7IOGJAkPBqUjR0wcl5zd4spWbJRlIX9Smo1o+Ocr4ukdp6q7q+r/jCSJLBYajpVqduB4SbZ0ieHNtMvq6DHVEmrVH5TxOa0HgIaX6lww1Ph/bYIOcBfABrE/nxje915daGWXul2pBx03JrJapk6sDxMGGAUC5H9KIwzAXDXnyp064TdXRDmSQJjiM6Nb+LAD+8cAx4Ml49UVWuAQr+DZJfgwAb2VTbXVI38SgflwIL2uubZYd2Kj45XO4eyX2/oYaSd2dnXLouMgvWtyLlwq8WOk4WiEimDR9MaQgAA==" alt="3D doğal gaz alevi" width="200" height="200"></div>
+</svg><img class="antalya-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg/1280px-Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg" alt="" aria-hidden="true" width="1280" height="720" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.style.display='none'"><div class="hero-copy"><span class="hero-kicker">PERSONEL ÇALIŞMA PANELİ · SÜRÜM 3.4</span><h2>Enerya Antalya<br>Personel Asistanı</h2><p>Doğal gaz işlemleri için tek çalışma alanı.</p><div class="hero-meta"><span>Hızlı hesaplama</span></div><span class="antalya-caption">Konyaaltı · Beydağları · Akdeniz</span></div><img class="hero-asset" src="data:image/webp;base64,UklGRqgFAABXRUJQVlA4IJwFAACQJQCdASrIAMgAPqVSpk0mJSOiI3VZGMAUiWVu4XHg3IAc0/HEIuwB6T9uD5gPNw05PehmltzrmBn9UKaTy4ihgTowKSG9x/uKSAnRgTl4VSMapHCfPp1UHsRRUchfIwk2GuBn5IKU6fl08nyoGLghpa2UGdmzpUsnLxOiQpQ4IAFBoY3Ob9ZxmovHLkPnlBMfsMCPzvtwIgK6t9FrfyUeCPax8nsi5oTb8JzqVMuy5KdEUzXFrOyNZ89XjC0AYWz7sx3vWPb/V1x83VCgTsi8m0FlVaxf4ZSlszJ9tQNJ7BijowFr3cxZNj9K6/QiNOTja8pNcsZHxROGVxkxxpU5OhRQxHKkSAnK9eA/BK/5N/ZSuKvdG3hsld41fS384Nu8HLTKljYYINhlSxsMCp7QbaXfUQAA/v5pnJtqoaCWZbnMZCpzGsgnRG53gKeK1OO3W5skzYUZfJlJ22Bmi6c7Hv3hIv9a2S0Wxnx3T/OsC52l4cdWvUneCc8xlqKjcRJJNdKQm/q5d/ZKJrnW6QhjczPjL6i4y8L7GUbOfrHX4EADXQuloWBBuAswKsT7myUturldzMF1vmo3OoMcoKYorSiJKjicZIjo5RX3z3ehoi9kgS+VbeAYu6/fQN/N7HauGydhtZ7r7Lh+9C0mS+cvtyBLQqyORBANaMAJEuwU4FWpumzV9+agRb0DIRXUQPaalYqcw3bOfdpr5bg5yjMAMbw2q/QmmgE/z+Y+fMwwNEP8S9JUbe3g5gt04CkTl2t/xPdXklsiusOsVEnvb+vCttwqR+fmviTV+IsfyYR4Fxtpvxkh+ER9Altby5wLF9NEn+vHGXiKFdGS2TdZmN9ReubBO67CB+ZSlZsd1L23C7NwgGwlL5qRfIE0i1L8enSLkGtZdcjW6r9rEiOvOkUFQLMBi/BtjOyUjD5xSSAf+fmwtRyM6ZGVh0kWXmik1m5vxX1HSRd+vzd99Xo11ZhuvEgfHHbtgnyQAPXgnS0zQ0+jyWSLlGaO+wMPTIzcfz6NGQG9OicduSsWKYTtJ4tnRb7BkiqNGl/v2eFPCFRpD7bT3QqcYO3+bVsiUo0lrJGIoPYhgZne0AHhn9vkh4vRPbQvCz6sIY2z5XcCxp7nf+y3bfaVrvipUeDvzh0WX1kGdgIY5V63O4uWXo38T8j6A5G2fX5BSY5HNWr213yvtNw06Q52GiIFFYKveVARCtkqTJ/DoR617HWnwENDnK6zMfa8k4Cw0UAZTayMJQ8ctnbyb5uq33WrN1ri1A/4tM187UcOQxvkhrq5T0/hHSemhJwbqU9ql/lCjA1E6nMQvcOwSlqZbipI6IHruOa9gecaQQs77tpnIe6sQtuVnnkfjec5kRkPeYm7TDUvLM2PH1P/pGp6VpcDP4yR/k3SLzH7+1gDOzhkEnFv2cNvsAObQCG1ToK5/JYVO8Rk6Gc5f+4b9DyoYKvL5IhbQX5vCR2p43PVZYb8KIhj4UhkziBG6ItIk786uecAuFyuTKdaM83r9dALscMf11tRebFGYssc6WOk2NpqbClhBsYK5bMcrg9sI1ihr9CBsMLOUtKeUBi8bE2f91s5Jp+kHDKVKsMKBIL/9DNQLSKBH2sPkNB7IOGJAkPBqUjR0wcl5zd4spWbJRlIX9Smo1o+Ocr4ukdp6q7q+r/jCSJLBYajpVqduB4SbZ0ieHNtMvq6DHVEmrVH5TxOa0HgIaX6lww1Ph/bYIOcBfABrE/nxje915daGWXul2pBx03JrJapk6sDxMGGAUC5H9KIwzAXDXnyp064TdXRDmSQJjiM6Nb+LAD+8cAx4Ml49UVWuAQr+DZJfgwAb2VTbXVI38SgflwIL2uubZYd2Kj45XO4eyX2/oYaSd2dnXLouMgvWtyLlwq8WOk4WiEimDR9MaQgAA==" alt="3D doğal gaz alevi" width="200" height="200"></div>
 <p class="photo-credit">Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg" target="_blank" rel="noopener noreferrer">Esginmurat / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · Görünüm kırpılmış, koyu katman eklenmiştir.</p>
   <div class="section-heading"><h3 class="section-label">Hesaplama araçları</h3><span>5 modül</span></div><div class="home-grid">
    <button class="home-tile tile-teal" onclick="tab('connection')"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg></span><span class="tile-copy"><strong>BBS ve Bağlantı Bedeli</strong><small>BBS veya m² üzerinden bağlantı ve vergi hesabı.</small></span></button>
@@ -329,7 +345,7 @@ input:focus,select:focus{outline:2px solid var(--electric);outline-offset:1px;bo
  
 
  
- <details class="release-notes"><summary>Sürüm 3.3 · Değişiklik günlüğü</summary><p>3.3 — Gerçek Konyaaltı ve Beydağları fotoğrafı, kaynak ve lisans bilgisi.</p><p>3.2 — Antalya Signature teması, özgün dağ ve kıyı illüstrasyonu, animasyonlu alev, sonuç vurgusu ve paylaşım ikonları.</p><p>3.1 — Stitch tasarım sistemi, 3D alev görseli, bento kartları, yeni navigasyon ve finansal sonuç panelleri.</p><p>2.4 — WhatsApp ve kopyalama için düzenli hesaplama özeti; hassas vergi oranları.</p><p>2.3 — Girdi doğrulama, virgüllü ondalık, kalıcı tarife ayarları, sonuç paylaşımı ve teklif dökümü.</p><p>2.2 — Sade formlar ve hesaplama animasyonu.</p><p>2.1 — Mobil navigasyon ve hassas oran gösterimi.</p><p>2.0 — Yeni kurumsal arayüz ve tema seçimi.</p></details><div class="notice">Bu uygulama bağımsız bir personel yardımcı aracıdır; Enerya'nın resmî uygulaması değildir. Hesaplama sonuçlarını işlem öncesinde yürürlükteki resmî tarife ve mevzuatla doğrulayın.</div>
+ <details class="release-notes"><summary>Sürüm 3.4 · Değişiklik günlüğü</summary><p>3.4 — WhatsApp için hesaplama görseli, önizleme, PNG indirme ve desteklenen cihazlarda görsel paylaşımı.</p><p>3.3 — Gerçek Konyaaltı ve Beydağları fotoğrafı, kaynak ve lisans bilgisi.</p><p>3.2 — Antalya Signature teması, özgün dağ ve kıyı illüstrasyonu, animasyonlu alev, sonuç vurgusu ve paylaşım ikonları.</p><p>3.1 — Stitch tasarım sistemi, 3D alev görseli, bento kartları, yeni navigasyon ve finansal sonuç panelleri.</p><p>2.4 — WhatsApp ve kopyalama için düzenli hesaplama özeti; hassas vergi oranları.</p><p>2.3 — Girdi doğrulama, virgüllü ondalık, kalıcı tarife ayarları, sonuç paylaşımı ve teklif dökümü.</p><p>2.2 — Sade formlar ve hesaplama animasyonu.</p><p>2.1 — Mobil navigasyon ve hassas oran gösterimi.</p><p>2.0 — Yeni kurumsal arayüz ve tema seçimi.</p></details><div class="notice">Bu uygulama bağımsız bir personel yardımcı aracıdır; Enerya'nın resmî uygulaması değildir. Hesaplama sonuçlarını işlem öncesinde yürürlükteki resmî tarife ve mevzuatla doğrulayın.</div>
 </main>
 <script>
 const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2}).format(Number(n)||0);
@@ -516,6 +532,88 @@ function calcIndividual(){
  });
  status();
  const cleanUrl=new URL(location.href);if(cleanUrl.searchParams.has('utm_source')){cleanUrl.searchParams.delete('utm_source');try{history.replaceState(null,'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)}catch(e){}}
+
+function createShareCard(result){
+ const panel=result.closest('.panel');
+ const titles={connection:'Abone Bağlantı Bedeli',guarantee:'Konut Güvence Bedeli',workplace:'İşyeri Tüketim Güvence Bedeli',central:'Merkezi Sistem Güvence Bedeli',individual:'Münferit Teklif Hesaplaması'};
+ const title=titles[panel.id]||panel.querySelector('h2').textContent;
+ const rows=[];let total='';
+ const normalize=s=>String(s||'').replace(/\s+/g,' ').trim();
+ const bbs=result.querySelector(':scope > .big');
+ if(bbs)rows.push(['Bağımsız birim',normalize(bbs.textContent)]);
+ for(const row of result.querySelectorAll('.record')){
+  const b=row.querySelector('b');if(!b)continue;
+  const label=normalize(Array.from(row.childNodes).filter(n=>n!==b).map(n=>n.textContent).join(' '));
+  const value=normalize(b.textContent);
+  if(b.classList.contains('big')||row.classList.contains('result-total'))total=value;
+  else rows.push([label,value]);
+ }
+ const c=document.createElement('canvas');c.width=1080;c.height=900;
+ const ctx=c.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');
+ const font=(size,weight=500)=>{ctx.font=weight+' '+size+'px Arial, sans-serif'};
+ const fit=(text,max,size,weight=600)=>{font(size,weight);while(ctx.measureText(text).width>max&&size>14)font(--size,weight)};
+ function wrap(text,max){const out=[];let line='';for(const word of text.split(' ')){const next=line?line+' '+word:word;if(ctx.measureText(next).width>max&&line){out.push(line);line=word}else line=next}if(line)out.push(line);return out}
+ font(29,500);
+ const prepared=rows.map(([label,value])=>({label,value,lines:wrap(label,560)}));
+ const heights=prepared.map(r=>Math.max(84,r.lines.length*36+38));
+ const detailHeight=heights.reduce((a,b)=>a+b,0);
+ c.height=574+detailHeight;
+ const H=c.height;
+ function box(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+ function text(t,x,y,size,color,weight=500,align='left'){font(size,weight);ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,x,y)}
+ const bg=ctx.createLinearGradient(0,0,1080,H);bg.addColorStop(0,'#102e43');bg.addColorStop(.55,'#0a192c');bg.addColorStop(1,'#071323');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,H);
+ ctx.save();ctx.globalAlpha=.10;ctx.strokeStyle='#8ad6e5';ctx.lineWidth=2;for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(1010,50,90+i*35,0,Math.PI*2);ctx.stroke()}ctx.restore();
+ box(48,46,78,78,20,'#183d50','#558695');
+ ctx.save();ctx.translate(67,61);ctx.scale(1.6,1.6);ctx.strokeStyle='#8fe4e2';ctx.lineWidth=2.3;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(13,30);ctx.bezierCurveTo(0,30,0,17,8,8);ctx.bezierCurveTo(7,16,13,16,13,1);ctx.bezierCurveTo(29,13,31,30,13,30);ctx.stroke();ctx.beginPath();ctx.moveTo(13,30);ctx.bezierCurveTo(5,28,10,20,14,17);ctx.bezierCurveTo(21,25,20,30,13,30);ctx.stroke();ctx.restore();
+ text('ENERYA ANTALYA',148,72,31,'#f1f7fb',800);
+ text('PERSONEL ASİSTANI  /  HESAPLAMA ÖZETİ',148,107,20,'#a6c5d2',600);
+ text(new Intl.DateTimeFormat('tr-TR',{dateStyle:'short'}).format(new Date()),1030,151,23,'#a6c5d2',500,'right');
+ fit(title,980,44,800);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(title,48,207);
+ const g=ctx.createLinearGradient(48,250,1032,425);g.addColorStop(0,'#135d63');g.addColorStop(1,'#103947');
+ box(48,250,984,175,24,g,'#4aa9aa');
+ text('GENEL TOPLAM',80,293,24,'#bde5e3',700);
+ fit(total,910,73,800);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(total,80,363);
+ text('HESAPLAMA DETAYLARI',48,467,23,'#8ec3d0',700);
+ box(48,495,984,detailHeight+12,20,'#12283c','#29495c');
+ let y=501;
+ prepared.forEach((row,i)=>{
+  const rh=heights[i];
+  row.lines.forEach((line,j)=>text(line,76,y+rh/2+(j-(row.lines.length-1)/2)*36,29,'#dbe9f0',500));
+  fit(row.value,340,34,700);ctx.fillStyle='#fff';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(row.value,1004,y+rh/2);
+  y+=rh;if(i<prepared.length-1){ctx.fillStyle='#345064';ctx.fillRect(76,y,928,1)}
+ });
+ text('Bilgilendirme amaçlıdır. Resmî tarife ile doğrulayın.',48,H-39,23,'#a9c1ce',500);
+ text('v3.4',1032,H-39,21,'#8ec3d0',600,'right');
+ return c;
+}
+function openShareImage(result){
+ const dialog=document.createElement('dialog');dialog.className='share-dialog';dialog.setAttribute('aria-label','Hesaplama görseli');
+ dialog.innerHTML='<header><h2>WhatsApp paylaşım görseli</h2><button type="button" class="close-share" aria-label="Kapat">×</button></header><p>Hesaplama özeti • PNG görsel</p><img alt="Paylaşılacak hesaplama özeti"><div class="share-controls"><button type="button" disabled>Görseli paylaş</button><button type="button" disabled>PNG indir</button><button type="button" disabled>Görseli kopyala</button></div><p role="status" class="share-status">Görsel hazırlanıyor…</p>';
+ document.body.append(dialog);
+ const [share,download,copy]=dialog.querySelectorAll('.share-controls button');
+ const status=dialog.querySelector('.share-status');let url=null;let file=null;let blob=null;
+ const cleanup=()=>{if(url)URL.revokeObjectURL(url);dialog.remove()};
+ dialog.addEventListener('close',cleanup,{once:true});dialog.querySelector('.close-share').onclick=()=>dialog.close();
+ dialog.showModal();
+ function save(){const a=document.createElement('a');a.href=url;a.download='enerya-hesaplama-ozeti.png';document.body.append(a);a.click();a.remove()}
+ try{
+  const canvas=createShareCard(result);
+  canvas.toBlob(b=>{
+   if(!dialog.isConnected)return;
+   if(!b){status.textContent='Görsel oluşturulamadı.';return}
+   blob=b;url=URL.createObjectURL(b);dialog.querySelector('img').src=url;
+   if(typeof File==='function')file=new File([b],'enerya-hesaplama-ozeti.png',{type:'image/png'});
+   let native=false;try{native=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+   download.disabled=false;copy.disabled=!(navigator.clipboard&&typeof ClipboardItem==='function');share.disabled=false;
+   share.textContent=native?'WhatsApp / uygulama ile paylaş':'Görseli indir ve WhatsApp aç';
+   status.textContent=native?'Paylaşım menüsünden WhatsApp’ı seçebilirsiniz.':'Bu tarayıcı doğrudan görsel paylaşamıyor. PNG dosyasını indirip WhatsApp sohbetine ekleyin.';
+   download.onclick=()=>{save();status.textContent='PNG indirildiğinde WhatsApp sohbetine ekleyebilirsiniz.'};
+   copy.onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);status.textContent='Görsel kopyalandı. WhatsApp sohbetine yapıştırabilirsiniz.'}catch(e){status.textContent='Kopyalama desteklenmiyor. PNG indir seçeneğini kullanın.'}};
+   share.onclick=async()=>{if(native){try{await navigator.share({files:[file]});status.textContent='Paylaşım menüsü tamamlandı.'}catch(e){if(e.name!=='AbortError')status.textContent='Paylaşım açılamadı. PNG indir seçeneğini kullanın.'}}else{save();window.open('https://wa.me/','_blank','noopener,noreferrer');status.textContent='İndirilen PNG dosyasını WhatsApp sohbetine ekleyin.'}};
+  },'image/png');
+ }catch(e){status.textContent='Görsel oluşturulamadı. Metin paylaşımını kullanabilirsiniz.'}
+}
+
  function shareText(result,whatsapp=false){
   const panel=result.closest('.panel');
   const titles={connection:'ABONE BAĞLANTI BEDELİ',guarantee:'KONUT GÜVENCE BEDELİ',workplace:'İŞYERİ TÜKETİM GÜVENCE BEDELİ',central:'MERKEZİ SİSTEM GÜVENCE BEDELİ',individual:'MÜNFERİT TEKLİF HESAPLAMASI'};
@@ -537,7 +635,7 @@ function calcIndividual(){
    lines.push(label+': '+amount(value.textContent));
   }
   if(total)lines.push(sep,'',bold(total),'',sep);
-  lines.push('',italic('Bilgilendirme amaçlıdır. Resmî tarife ile doğrulanmalıdır.'),italic('Personel Asistanı v3.3 · Bağımsız yardımcı araç'));
+  lines.push('',italic('Bilgilendirme amaçlıdır. Resmî tarife ile doğrulanmalıdır.'),italic('Personel Asistanı v3.4 · Bağımsız yardımcı araç'));
   return lines.join('\n');
  }
  document.querySelectorAll('.result').forEach(result=>{
@@ -548,8 +646,9 @@ function calcIndividual(){
    const actions=document.createElement('div');actions.className='result-actions';
    const copy=document.createElement('button');copy.type='button';copy.className='mini-action';copy.textContent='Sonucu kopyala';
    copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText(result));copy.textContent='Kopyalandı';setTimeout(()=>copy.textContent='Sonucu kopyala',1500)}catch(e){alert('Kopyalanamadı. Sonucu elle seçip kopyalayabilirsiniz.')}});
-   const whats=document.createElement('a');whats.className='mini-action';whats.textContent='WhatsApp';whats.target='_blank';whats.rel='noopener noreferrer';whats.href='https://wa.me/?text='+encodeURIComponent(shareText(result,true));
-   actions.append(copy,whats);result.append(warning,actions);
+   const whats=document.createElement('a');whats.className='mini-action';whats.textContent='WhatsApp metin';whats.target='_blank';whats.rel='noopener noreferrer';whats.href='https://wa.me/?text='+encodeURIComponent(shareText(result,true));
+   const image=document.createElement('button');image.type='button';image.className='mini-action share-image';image.textContent='WhatsApp görsel paylaş';image.addEventListener('click',()=>openShareImage(result));
+   actions.append(image,copy,whats);result.append(warning,actions);
   });
   observer.observe(result,{childList:true,attributes:true,attributeFilter:['class']});
  });
